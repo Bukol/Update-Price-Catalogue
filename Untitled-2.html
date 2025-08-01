@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PGB Price Catalogue</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    p.intro {
+      text-align: center;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .search-box, #categoryFilter {
+      display: block;
+      margin: 10px auto 20px;
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .catalogue {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      width: 400px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: left;
+    }
+
+    .card img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+
+    .product-info {
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    .product-info strong {
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #000;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close-btn:hover {
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PGB Price Catalogue</h1>
+  <p class="intro">This catalogue lets you compare item prices across multiple suppliers. Use the search or filter to find what you need quickly.</p>
+
+  <input type="text" class="search-box" placeholder="Search products..." onkeyup="searchProducts()"/>
+  
+  <select id="categoryFilter" onchange="filterByCategory()">
+    <option value="all">All Categories</option>
+    <option value="Pipes">Pipes</option>
+    <option value="Steel">Steel</option>
+    <option value="Electrical">Electrical</option>
+  </select>
+
+  <div class="catalogue" id="catalogue">
+    <!-- Sample products with categories -->
+    <div class="card" data-category="Pipes">
+      <img src="7a1d8fd1-19aa-4d06-8ec6-67e02eee29f6.png" alt="PPR Pipe" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>PPR Pipe</strong>
+        <strong>Description:</strong> 1-inch Green Pipe  
+        <strong>Unit:</strong> meter  
+        <strong>Price:</strong> ₱85.00  
+        <strong>Supplier:</strong> ABC Pipes Corp.
+      </div>
+    </div>
+
+    <div class="card" data-category="Steel">
+      <img src="https://via.placeholder.com/200?text=Rebar" alt="Steel Rebar" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>Steel Rebar</strong>
+        <strong>Description:</strong> 10mm, Grade 40  
+        <strong>Unit:</strong> piece  
+        <strong>Price:</strong> ₱210.00  
+        <strong>Supplier:</strong> XYZ Steel Inc.
+      </div>
+    </div>
+
+    <div class="card" data-category="Electrical">
+      <img src="https://via.placeholder.com/200?text=Copper+Wire" alt="Copper Wire" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>Copper Wire</strong>
+        <strong>Description:</strong> #12 THHN  
+        <strong>Unit:</strong> meter  
+        <strong>Price:</strong> ₱35.00  
+        <strong>Supplier:</strong> WirePro Inc.
+      </div>
+    </div>
+
+    <!-- 7 more sample items below -->
+    <div class="card" data-category="Steel">
+      <img src="https://via.placeholder.com/200?text=Angle+Bar" alt="Angle Bar" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>Angle Bar</strong>
+        <strong>Description:</strong> 2x2x1/4 inch  
+        <strong>Unit:</strong> meter  
+        <strong>Price:</strong> ₱190.00  
+        <strong>Supplier:</strong> MetalWorks PH
+      </div>
+    </div>
+
+    <div class="card" data-category="Pipes">
+      <img src="https://via.placeholder.com/200?text=PVC+Pipe" alt="PVC Pipe" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>PVC Pipe</strong>
+        <strong>Description:</strong> 3-inch Blue  
+        <strong>Unit:</strong> piece  
+        <strong>Price:</strong> ₱130.00  
+        <strong>Supplier:</strong> BlueFlow Supplies
+      </div>
+    </div>
+
+    <div class="card" data-category="Electrical">
+      <img src="https://via.placeholder.com/200?text=Breaker" alt="Breaker" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>Breaker</strong>
+        <strong>Description:</strong> 20A 2P Bolt-On  
+        <strong>Unit:</strong> piece  
+        <strong>Price:</strong> ₱250.00  
+        <strong>Supplier:</strong> ElectriCore
+      </div>
+    </div>
+
+    <div class="card" data-category="Steel">
+      <img src="https://via.placeholder.com/200?text=GI+Sheet" alt="GI Sheet" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>GI Sheet</strong>
+        <strong>Description:</strong> 0.4mm x 8ft  
+        <strong>Unit:</strong> sheet  
+        <strong>Price:</strong> ₱320.00  
+        <strong>Supplier:</strong> RoofPro
+      </div>
+    </div>
+
+    <div class="card" data-category="Pipes">
+      <img src="https://via.placeholder.com/200?text=HDPE+Pipe" alt="HDPE Pipe" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>HDPE Pipe</strong>
+        <strong>Description:</strong> 2-inch SDR11  
+        <strong>Unit:</strong> meter  
+        <strong>Price:</strong> ₱180.00  
+        <strong>Supplier:</strong> PipeLink Corp.
+      </div>
+    </div>
+
+    <div class="card" data-category="Electrical">
+      <img src="https://via.placeholder.com/200?text=LED+Bulb" alt="LED Bulb" onclick="openModal(this.src)">
+      <div class="product-info">
+        <strong>LED Bulb</strong>
+        <strong>Description:</strong> 12W Daylight  
+        <strong>Unit:</strong> piece  
+        <strong>Price:</strong> ₱45.00  
+        <strong>Supplier:</strong> BrightLite
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom Modal -->
+  <div id="zoomModal" class="modal">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <img id="zoomedImage" src="" alt="Zoomed Product" />
+  </div>
+
+  <script>
+    function searchProducts() {
+      const input = document.querySelector('.search-box').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(input) ? 'flex' : 'none';
+      });
+    }
+
+    function filterByCategory() {
+      const selected = document.getElementById('categoryFilter').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category').toLowerCase();
+        card.style.display = selected === 'all' || category === selected ? 'flex' : 'none';
+      });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('zoomModal');
+      const img = document.getElementById('zoomedImage');
+      img.src = src;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('zoomModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
